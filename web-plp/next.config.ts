@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  images: {
+    // Product images come from the Fake Store API (e.g. /img/81fPKd-2AYL._AC_SL1500_t.png)
+    remotePatterns: [new URL("https://fakestoreapi.com/img/**")],
+  },
   turbopack: {
     rules: {
       "*.css": {
