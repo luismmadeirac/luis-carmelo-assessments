@@ -2,7 +2,6 @@ import Link from "next/link";
 
 interface CategoryFilterProps {
   categories: string[];
-  /** Currently selected category, or null for "All". */
   active: string | null;
 }
 

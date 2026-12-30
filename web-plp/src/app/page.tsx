@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import ProductGridSkeleton from "@/components/ProductGridSkeleton";
 import ProductList from "@/components/ProductList";
+import { productGridSlots } from "@/config/grid-slots";
 import { PRODUCTS_PAGE_SIZE } from "@/hooks/useProducts";
 import { getCatalog, getCategories } from "@/lib/catalog";
 
@@ -16,7 +17,9 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
 
   // Pills are <Link>s: a soft navigation changes `category`, which swaps the
   // query key and loads that category's first page — no full page reload.
-  return <ProductList categories={categories} category={active} />;
+  return (
+    <ProductList categories={categories} category={active} slots={productGridSlots} />
+  );
 }
 
 export default function Home({ searchParams }: PageProps<"/">) {

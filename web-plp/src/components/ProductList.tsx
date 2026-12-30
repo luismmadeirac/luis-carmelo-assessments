@@ -5,17 +5,20 @@ import { PRODUCTS_PAGE_SIZE, useProducts } from "@/hooks/useProducts";
 import CategoryFilter from "./CategoryFilter";
 import ProductGrid from "./ProductGrid";
 import ProductGridSkeleton from "./ProductGridSkeleton";
+import type { GridSlotConfig } from "./grid-slots/registry";
 
 interface ProductListProps {
   categories: string[];
   category: string | null;
+  /** Full-width components placed between product rows (see config/grid-slots). */
+  slots?: GridSlotConfig[];
 }
 
 /**
  * Sticky filter/count bar plus a product grid that loads the next page as the
  * user scrolls near the bottom.
  */
-export default function ProductList({ categories, category }: ProductListProps) {
+export default function ProductList({ categories, category, slots }: ProductListProps) {
   const {
     data,
     isPending,
@@ -83,7 +86,7 @@ export default function ProductList({ categories, category }: ProductListProps) 
 
     return (
       <>
-        <ProductGrid products={data.products} />
+        <ProductGrid products={data.products} slots={slots} />
 
         {isFetchingNextPage && <ProductGridSkeleton count={4} />}
 
